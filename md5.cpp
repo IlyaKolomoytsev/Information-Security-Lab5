@@ -206,6 +206,14 @@ static const void* body(MD5_CTX* ctx, const void* data, unsigned long size)
     return ptr;
 }
 
+void md5(unsigned char* data, size_t length, unsigned char* output)
+{
+    MD5_CTX ctx;
+    MD5_Init(&ctx);
+    MD5_Update(&ctx, data, length);
+    MD5_Final(output, &ctx);
+}
+
 void MD5_Init(MD5_CTX* ctx)
 {
     ctx->a = 0x67452301;
