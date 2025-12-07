@@ -20,7 +20,7 @@ int main()
     std::getline(std::cin, input_str);
 
     unsigned char md5_hash[MD5_DIGEST_LENGTH];
-    md5(reinterpret_cast<unsigned char*>(&input_str[0]), input_str.length(), md5_hash);
+    md5((unsigned char*)input_str.c_str(), input_str.length(), md5_hash);
 
     std::cout << "MD5 hash: ";
     print_md5(md5_hash);
