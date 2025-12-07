@@ -12,3 +12,6 @@ target_link_libraries(lab5 OpenSSL::Crypto OpenSSL::SSL)
 add_executable(comparison performance_comparison.cpp
         md5.h
         md5.cpp)
+add_executable(brute_force brute_force.cpp
+        md5.h
+        md5.cpp)
